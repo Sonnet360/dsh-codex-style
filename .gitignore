@@ -1,0 +1,30 @@
+# dependencies
+node_modules/
+
+# local build/verification scratch space
+.tmp/
+.tmp-*/
+.tmp-bin/
+.tmp-patches/
+.tmp-shots/
+.tmp-*.mjs
+.tmp-*.css
+.tmp-*.log
+.tmp-*.err
+_host-tokens.txt
+_missing-*.json
+_missing-*.txt
+_probe.ts
+_probe.test.ts
+
+# logs and OS cruft
+*.log
+.DS_Store
+Thumbs.db
+
+# python bytecode from the icon rasterizer
+__pycache__/
+*.pyc
+
+# test and editor output
+coverage/

@@ -1,0 +1,93 @@
+{
+  "name": "dsh-codex-style",
+  "version": "1.0.0",
+  "description": "Codex-inspired interface theme for DeepSeek Harness — Codex Light & Codex Dark, automatic zh-CN/English localization.",
+  "type": "module",
+  "main": "lib/host/index.js",
+  "icon": "assets/icon-180.png",
+  "exports": {
+    ".": "./lib/host/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./screenshots/*": "./assets/screenshots/*",
+    "./skin.json": "./skin.json"
+  },
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.2-rc.3"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  },
+  "files": [
+    "lib",
+    "!lib/**/*.map",
+    "locale",
+    "assets/icon.svg",
+    "assets/icon-180.png",
+    "assets/icon-512.png",
+    "assets/icon-32.png",
+    "assets/ICON.md",
+    "assets/screenshots",
+    "skin.json",
+    "screenshots.json",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "verify": "node scripts/verify.mjs"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "cordis",
+    "web-ui",
+    "theme",
+    "codex",
+    "codex-light",
+    "codex-dark",
+    "dark-theme",
+    "light-theme",
+    "i18n",
+    "zh-cn",
+    "bilingual"
+  ],
+  "license": "MIT",
+  "author": "Sonnet360",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sonnet360/dsh-codex-style.git"
+  },
+  "homepage": "https://github.com/Sonnet360/dsh-codex-style#readme",
+  "bugs": {
+    "url": "https://github.com/Sonnet360/dsh-codex-style/issues"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": ">=3.18.0",
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "^4.2.0",
+    "@deepseek-ai/schemastery": "^3.20.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.0"
+  }
+}

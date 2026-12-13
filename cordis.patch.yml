@@ -1,0 +1,4 @@
+# DSH Codex Style bundle patch: inserts this plugin's dsh.client row into the web roster.
+- insert:
+    - id: ui-skin-codex-style
+      name: 'dsh-codex-style'
