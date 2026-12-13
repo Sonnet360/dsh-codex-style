@@ -1,0 +1,55 @@
+{
+  "id": "dsh-codex-style",
+  "name": "DSH Codex Style",
+  "tagline": "为 DeepSeek Harness 打造的 Codex 风格界面主题（Codex Light / Codex Dark）",
+  "taglineEn": "A Codex-inspired interface theme for DeepSeek Harness — Codex Light and Codex Dark",
+  "description": {
+    "zh": "把 OpenAI Codex 桌面应用的视觉语言带进 DSH Web 界面：两套完整外观 Codex Light 与 Codex Dark，覆盖整套界面取色；可自定义配色方案，界面语言自动跟随宿主与系统（中文 / English）。",
+    "en": "Brings the visual language of the OpenAI Codex desktop app to the DSH web interface: two complete appearances, Codex Light and Codex Dark, repainting the whole palette; custom colour schemes and automatic zh-CN/English interface language detection."
+  },
+  "version": "1.0.0",
+  "author": "Sonnet360",
+  "license": "MIT",
+  "repository": "https://github.com/Sonnet360/dsh-codex-style",
+  "icon": "assets/icon-180.png",
+  "accent": "#339cff",
+  "bodyAttr": "data-dsh-codex-style",
+  "package": "dsh-codex-style",
+  "wiring": {
+    "id": "ui-skin-codex-style"
+  },
+  "themes": [
+    {
+      "id": "light",
+      "name": "Codex Light",
+      "seeds": {
+        "background": "#ffffff",
+        "text": "#1a1c1f",
+        "accent": "#339cff",
+        "code": "#fcfcfc",
+        "link": "#1c64c8"
+      }
+    },
+    {
+      "id": "dark",
+      "name": "Codex Dark",
+      "seeds": {
+        "background": "#181818",
+        "text": "#dfdfdf",
+        "accent": "#99ceff",
+        "code": "#101010",
+        "link": "#99ceff"
+      }
+    }
+  ],
+  "screenshots": [
+    "assets/screenshots/zh-light-main.png",
+    "assets/screenshots/zh-dark-main.png",
+    "assets/screenshots/en-light-main.png",
+    "assets/screenshots/en-dark-main.png",
+    "assets/screenshots/zh-light-settings.png",
+    "assets/screenshots/en-dark-settings.png",
+    "assets/screenshots/zh-dark-editor.png",
+    "assets/screenshots/en-light-editor.png"
+  ]
+}
