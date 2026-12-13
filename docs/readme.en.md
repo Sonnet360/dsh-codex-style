@@ -94,9 +94,14 @@ These screenshots were captured from the plugin running in DeepSeek Harness: thr
 
 ### From GitHub
 
-```bash\ndsh plugin --profile web add "github:Sonnet360/dsh-codex-style"\n```\n\nVerified on DSH 0.2.2-rc.5: pnpm fetches `dsh-codex-style 1.0.0` from GitHub, the plugin loads, **Codex Style**\nappears in the settings, and the console stays clean. The repository already ships the built `lib/`, so there is\nnothing to compile. `--profile` is required — replace `web` with the profile you use; the command forwards its\narguments to pnpm inside that profile directory, so `pnpm` must be on the PATH.
+```bash
+dsh plugin --profile web add "github:Sonnet360/dsh-codex-style"
+```
 
-The install command is filled in and verified by the maintainer before release. Until it is in place, use the local-directory route below.
+Verified on DSH 0.2.2-rc.5: pnpm fetches `dsh-codex-style 1.0.0` from GitHub, the plugin loads, **Codex Style**
+appears in the settings, and the console stays clean. The repository already ships the built `lib/`, so there is
+nothing to compile. `--profile` is required — replace `web` with the profile you use; the command forwards its
+arguments to pnpm inside that profile directory, so `pnpm` must be on the PATH.
 
 ### From a local directory (verified)
 

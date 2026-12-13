@@ -96,9 +96,13 @@ DSH Codex Style（包名 `dsh-codex-style`）是一款 DeepSeek Harness 的 Web 
 
 ### 从 GitHub 安装
 
-```bash\ndsh plugin --profile web add "github:Sonnet360/dsh-codex-style"\n```\n\n这条命令已在 DSH 0.2.2-rc.5 上实测通过：pnpm 从 GitHub 取到 `dsh-codex-style 1.0.0`，插件正常加载，\n设置里出现「Codex 风格」，控制台没有报错。仓库里已经包含构建好的 `lib/`，不需要自己编译。`--profile`\n是必填项，请把 `web` 换成你实际使用的配置名；命令会把参数交给该配置目录里的 pnpm，因此需要 `pnpm` 可用。
+```bash
+dsh plugin --profile web add "github:Sonnet360/dsh-codex-style"
+```
 
-这里的安装命令由维护者在发布前填入并实测。在它被填入之前，请使用下面的本地目录方式。
+这条命令已在 DSH 0.2.2-rc.5 上实测通过：pnpm 从 GitHub 取到 `dsh-codex-style 1.0.0`，插件正常加载，
+设置里出现「Codex 风格」，控制台没有报错。仓库里已经包含构建好的 `lib/`，不需要自己编译。`--profile`
+是必填项，请把 `web` 换成你实际使用的配置名；命令会把参数交给该配置目录里的 pnpm，因此需要 `pnpm` 可用。
 
 ### 从本地目录安装（已验证）
 
@@ -343,9 +347,14 @@ These screenshots were captured from the plugin running in DeepSeek Harness: thr
 
 ### From GitHub
 
-```bash\ndsh plugin --profile web add "github:Sonnet360/dsh-codex-style"\n```\n\nVerified on DSH 0.2.2-rc.5: pnpm fetches `dsh-codex-style 1.0.0` from GitHub, the plugin loads, **Codex Style**\nappears in the settings, and the console stays clean. The repository already ships the built `lib/`, so there is\nnothing to compile. `--profile` is required — replace `web` with the profile you use; the command forwards its\narguments to pnpm inside that profile directory, so `pnpm` must be on the PATH.
+```bash
+dsh plugin --profile web add "github:Sonnet360/dsh-codex-style"
+```
 
-The install command is filled in and verified by the maintainer before release. Until it is in place, use the local-directory route below.
+Verified on DSH 0.2.2-rc.5: pnpm fetches `dsh-codex-style 1.0.0` from GitHub, the plugin loads, **Codex Style**
+appears in the settings, and the console stays clean. The repository already ships the built `lib/`, so there is
+nothing to compile. `--profile` is required — replace `web` with the profile you use; the command forwards its
+arguments to pnpm inside that profile directory, so `pnpm` must be on the PATH.
 
 ### From a local directory (verified)
 

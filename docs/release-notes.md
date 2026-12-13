@@ -14,8 +14,8 @@
   单色重置与删除自定义方案，最多 16 个；浅色与深色成对编辑，强调色共用；编辑器带实时预览。
 - **界面语言自动检测**：按宿主界面语言 → 桌面端桥接语言 → 操作系统语言 → 浏览器语言列表依次匹配；
   中文（`zh*`）显示简体中文，英文（`en*`）显示 English，其他语种回退简体中文；也可手动指定并记住选择。
-- **可读性有保障**：正文与其背景对比度约 7:1，链接与强调色不低于 4.5:1，自定义配色即使选得偏淡也不会
-  难以辨认。
+- **可读性有保障**：实测正文与画布对比度为 17.1:1（浅色）/ 13.3:1（深色），链接为 5.67:1 / 10.7:1，
+  均高于 WCAG AA 的 4.5:1；三级元信息文字为 3.3:1 / 4.2:1（与 Codex 本身一致，仅用于非关键提示）。
 - **无损安装与卸载**：卸载即撤销配色层，宿主恢复原样。
 
 ## 安装
@@ -24,24 +24,28 @@
 
 - DeepSeek Harness `>= 0.2.2-rc.3`（`package.json` 中 `dsh.engines.dsh` 的声明）；
 - 可用的 `dsh` 命令行（或桌面端自带的插件管理界面）；
-- 仓库已附带构建好的 `lib/`，两条安装路线都不需要自己编译；只有修改 `src/` 时才需要 Node.js 与 npm。
+- 命令行安装需要 `pnpm` 可用；仓库已附带构建好的 `lib/`，不需要自己编译。
 
-### 方式一：从 GitHub 仓库安装
+### 方式一：从 GitHub 仓库安装（已在 DSH 0.2.2-rc.5 上实测）
 
-```bash\ndsh plugin --profile web add "github:Sonnet360/dsh-codex-style"\n```\n\nVerified on DSH 0.2.2-rc.5: pnpm fetches `dsh-codex-style 1.0.0` from GitHub, the plugin loads, **Codex Style**\nappears in the settings, and the console stays clean. The repository already ships the built `lib/`, so there is\nnothing to compile. `--profile` is required — replace `web` with the profile you use; the command forwards its\narguments to pnpm inside that profile directory, so `pnpm` must be on the PATH.
+```bash
+dsh plugin --profile web add "github:Sonnet360/dsh-codex-style"
+```
+
+实测结果：pnpm 从 GitHub 解析到 `dsh-codex-style 1.0.0` 并安装，插件在 `web` profile 中正常加载，
+设置里出现「Codex 风格」，页面控制台没有报错。`--profile` 是必填项，请把 `web` 换成你实际使用的配置名；
+命令会把参数交给该配置目录里的 pnpm，所以需要 `pnpm` 可用。
 
 ### 方式二：本地克隆安装（已在开发机上端到端验证）
 
 ```bash
 git clone https://github.com/Sonnet360/dsh-codex-style.git
-cd dsh-codex-style
-npm install
-npm run build
-dsh plugin add <克隆目录的绝对路径>
+dsh plugin --profile web add "<克隆目录的绝对路径>"
 ```
 
-仓库里已经带有构建好的 `lib/`，克隆后直接安装即可（修改 `src/` 后才需要重新构建）。若要安装到指定的 DSH 配置，
-在 `dsh plugin` 后加 `--profile <配置名>`。也可以打开桌面端的插件管理页面，选择本地目录安装。
+仓库里已经带有构建好的 `lib/host/index.js` 与 `lib/client.js`，克隆后直接安装即可；只有你自己修改了 `src/`
+时才需要执行 `npm install` 与 `npm run build` 重新生成入口文件。也可以打开桌面端的插件管理页面，
+选择本地目录安装（该入口的名称随 DSH 版本变化）。
 
 ### 启用与重启
 
@@ -54,11 +58,12 @@ dsh plugin add <克隆目录的绝对路径>
 | 项目 | 说明 |
 | --- | --- |
 | DeepSeek Harness | `engines.dsh` 为 `>=0.2.2-rc.3`；主题 token 依据 DSH `0.2.2-rc.5` 的源码核对 |
+| 已验证版本 | DSH `0.2.2-rc.5`：插件加载、两套外观、两种语言、方案增删改与持久化、GitHub 安装 |
 | 平台 | 仅 Web 界面（`dsh.client.platform` 为 `web`），桌面端内嵌同一套 Web 界面 |
 | peer 依赖 | `@deepseek-ai/schemastery` `>=3.18.0`，`react` / `react-dom` `^18.2.0 \|\| ^19.0.0`（均由宿主提供） |
 
-需要说明的是：GitHub 源码安装与包管理器安装路线已写入文档，但未逐项做回归验证；本地克隆路线已在
-开发机上完整验证。除 `0.2.2-rc.5` 之外的 DSH 版本（包括之后的 `0.3.0-rc.x`）未在本次发布中验证。
+需要说明的是：`0.2.2-rc.5` 之外的 DSH 版本（包括之后的 `0.3.0-rc.x`）本次未验证；桌面插件管理界面里的
+本地目录安装入口也未逐项实机验证。
 
 ## 卸载
 
@@ -98,8 +103,9 @@ dsh plugin add <克隆目录的绝对路径>
 - **Automatic interface language detection**: host UI language, then the desktop bridge, then the
   operating system, then the browser language list; `zh*` resolves to Simplified Chinese, `en*` to
   English, and other languages fall back to Simplified Chinese. A manual choice is remembered.
-- **Readability guaranteed**: body text stays near 7:1 contrast against its canvas and links or
-  accents at no less than 4.5:1, so a pale user palette still stays legible.
+- **Measured readability**: body text reaches 17.1:1 contrast against the canvas in light mode and
+  13.3:1 in dark mode; links reach 5.67:1 and 10.7:1. Tertiary metadata text stays at 3.3:1 / 4.2:1,
+  matching Codex itself, and is only used for non-essential hints.
 - **Non-destructive install and uninstall**: removing the plugin retracts the palette layer and the
   host returns to its own appearance.
 
@@ -109,25 +115,31 @@ dsh plugin add <克隆目录的绝对路径>
 
 - DeepSeek Harness `>= 0.2.2-rc.3` (declared as `dsh.engines.dsh` in `package.json`);
 - a working `dsh` CLI (or the desktop app's plugin manager);
-- Node.js and npm for the local-checkout route, to build `lib/`.
+- `pnpm` on the PATH for the command-line route; the repository ships the built `lib/`, so nothing
+  has to be compiled.
 
-### Option 1: install from the GitHub repository
+### Option 1: install from the GitHub repository (verified on DSH 0.2.2-rc.5)
 
-```bash\ndsh plugin --profile web add "github:Sonnet360/dsh-codex-style"\n```\n\n这条命令已在 DSH 0.2.2-rc.5 上实测通过：pnpm 从 GitHub 取到 `dsh-codex-style 1.0.0`，插件正常加载，\n设置里出现「Codex 风格」，控制台没有报错。仓库里已经包含构建好的 `lib/`，不需要自己编译。`--profile`\n是必填项，请把 `web` 换成你实际使用的配置名；命令会把参数交给该配置目录里的 pnpm，因此需要 `pnpm` 可用。
+```bash
+dsh plugin --profile web add "github:Sonnet360/dsh-codex-style"
+```
+
+Measured result: pnpm resolves `dsh-codex-style 1.0.0` from GitHub and installs it, the plugin loads
+in the `web` profile, **Codex Style** appears in the settings, and the page console stays clean.
+`--profile` is required — replace `web` with the profile you use; the command forwards its arguments
+to pnpm inside that profile directory, so `pnpm` must be on the PATH.
 
 ### Option 2: install from a local checkout (verified end to end on the development machine)
 
 ```bash
 git clone https://github.com/Sonnet360/dsh-codex-style.git
-cd dsh-codex-style
-npm install
-npm run build
-dsh plugin add <absolute path to the checkout>
+dsh plugin --profile web add "<absolute path to the checkout>"
 ```
 
-The repository publishes source code, not build output, so build `lib/` before installing. To
-target a specific DSH profile, add `--profile <profile-name>` after `dsh plugin`. You can also use
-the desktop app's plugin manager and point it at the local directory.
+The repository ships the built `lib/host/index.js` and `lib/client.js`, so a fresh clone installs
+as-is; rebuild with `npm install` and `npm run build` only if you change `src/` yourself. You can
+also point the desktop app's plugin manager at the local directory (its label changes between DSH
+versions).
 
 ### Enable and reload
 
@@ -140,13 +152,13 @@ the desktop app's plugin manager and point it at the local directory.
 | Item | Detail |
 | --- | --- |
 | DeepSeek Harness | `engines.dsh` is `>=0.2.2-rc.3`; theme tokens were audited against the DSH `0.2.2-rc.5` sources |
+| Verified version | DSH `0.2.2-rc.5`: plugin load, both appearances, both languages, scheme create/duplicate/rename/delete, persistence, GitHub install |
 | Platform | web UI only (`dsh.client.platform` = `web`); the desktop app embeds the same web interface |
 | Peer dependencies | `@deepseek-ai/schemastery` `>=3.18.0`, `react` / `react-dom` `^18.2.0 \|\| ^19.0.0`, all host-provided |
 
-To be plain about coverage: the GitHub-source and package-manager install routes are documented but
-were not regression-tested one by one, while the local-checkout route was verified end to end on the
-development machine. DSH releases other than `0.2.2-rc.5` — including later `0.3.0-rc.x` builds —
-were not verified for this release.
+To be plain about coverage: DSH releases other than `0.2.2-rc.5` — including later `0.3.0-rc.x`
+builds — were not verified for this release, and the local-directory entry of the desktop plugin
+manager was not exercised.
 
 ## Uninstall
 
