@@ -1,4 +1,4 @@
-# DSH Codex Style
+# DSH Codex Style (English)
 
 A Codex-inspired interface theme for DeepSeek Harness.
 
@@ -65,7 +65,23 @@ Beyond automatic detection, the settings page offers **Follow system / 简体中
 
 ## Screenshots
 
-<!-- screenshots -->
+These screenshots were captured from the plugin running in DeepSeek Harness: three per appearance, in English.
+
+### Codex Light (light)
+
+![Codex Light main view with the white canvas / Codex Light 浅色主界面](assets/screenshots/en-light-main.png)
+
+![Codex Light settings page / Codex Light 设置页](assets/screenshots/en-light-settings.png)
+
+![Codex Light editor with code block colours / Codex Light 代码编辑界面](assets/screenshots/en-light-editor.png)
+
+### Codex Dark (dark)
+
+![Codex Dark main view with the charcoal canvas / Codex Dark 深色主界面](assets/screenshots/en-dark-main.png)
+
+![Codex Dark settings page / Codex Dark 设置页](assets/screenshots/en-dark-settings.png)
+
+![Codex Dark editor with diff colours / Codex Dark 代码编辑界面](assets/screenshots/en-dark-editor.png)
 
 ## Installation
 
@@ -73,58 +89,64 @@ Beyond automatic detection, the settings page offers **Follow system / 简体中
 
 - DeepSeek Harness `>= 0.2.2-rc.3` (declared as `dsh.engines.dsh` in `package.json`);
 - a working `dsh` command line, or the plugin manager built into the desktop app;
-- `pnpm` available on the PATH when installing from the command line.
+- `pnpm` available on the PATH when installing from the command line;
+- Node.js and Git available when installing from a local clone.
 
 ### From GitHub
 
-```bash
-dsh plugin --profile web add github:Sonnet360/dsh-codex-style
-```
+```bash\ndsh plugin --profile web add "github:Sonnet360/dsh-codex-style"\n```\n\nVerified on DSH 0.2.2-rc.5: pnpm fetches `dsh-codex-style 1.0.0` from GitHub, the plugin loads, **Codex Style**\nappears in the settings, and the console stays clean. The repository already ships the built `lib/`, so there is\nnothing to compile. `--profile` is required — replace `web` with the profile you use; the command forwards its\narguments to pnpm inside that profile directory, so `pnpm` must be on the PATH.
 
-`dsh plugin` forwards the remaining arguments to pnpm inside the profile directory, so this uses the Git address form pnpm accepts. If the `github:` shorthand is rejected, use the full URL:
+The install command is filled in and verified by the maintainer before release. Until it is in place, use the local-directory route below.
 
-```bash
-dsh plugin --profile web add https://github.com/Sonnet360/dsh-codex-style.git
-```
-
-The `web` in `--profile web` is the target profile name; on the desktop app it is usually `web`, so replace it with the profile you actually use. When the command finishes, restart or refresh as instructed and confirm the plugin is enabled on the **Plugins** page, then open **Settings → Codex Style**.
-
-> These commands follow DSH's documented `dsh plugin --profile <name> <pnpm args...>` usage (see `dsh --help`) and are the expected usage. They were not regression-tested one by one for the v1.0.0 release; treat the actual output as authoritative.
-
-The repository publishes source code, not build output. If the plugin does not take effect after a GitHub install, use the local clone route below and build it first.
-
-### From a local clone
+### From a local directory (verified)
 
 ```bash
 git clone https://github.com/Sonnet360/dsh-codex-style.git
-cd dsh-codex-style
-npm install
-npm run build
-dsh plugin --profile web add <absolute-path-to-clone>
+dsh plugin --profile web add "D:\dsh-codex-style"
 ```
 
-Replace `<absolute-path-to-clone>` with the absolute path of the clone, for example `D:\dsh-codex-style`. The repository contains TypeScript sources; `lib/host/index.js` and `lib/client.js` are produced by `npm run build`. If that step is skipped, the host will not find the plugin entry points.
+Replace `D:\dsh-codex-style` with the absolute path of the clone. `--profile` is required in DSH 0.2.2-rc.5: `dsh plugin --help` marks `--profile <name>` as required, and the CLI source declares it with `requiredOption`, so omitting it fails immediately. `web` is the target profile name; on the desktop app it is usually `web`, so replace it with the profile you actually use. The command forwards its arguments verbatim to pnpm inside that profile directory, so `pnpm` must be available.
 
-It is also possible to skip the command line and install the local directory from the desktop plugin manager; the entry point is named differently across DSH versions, so follow the interface you have.
+> The repository ships the built `lib/host/index.js` and `lib/client.js`, so a fresh clone installs as-is. Only rebuild (`npm install`, `npm run build` in the checkout) if you change `src/` yourself.
 
-> The local install path follows pnpm's local directory form and, like the GitHub install, is expected usage rather than a step-by-step regression test for this release.
+It is also possible to skip the command line and install the local directory from the desktop plugin manager; the entry is named differently across DSH versions, so follow the interface you have.
+
+### Enable the plugin and open the settings
+
+1. On the **Plugins** page, confirm **Codex Style** (`dsh-codex-style`) is enabled.
+2. Reload the page, or restart DSH.
+3. Open **Settings → Codex Style** and choose the appearance, interface language and colour scheme there.
+
+### About the npm package name (important)
+
+A package named `dsh-codex-style` already exists on npm, but it is maintained by another publisher (`npm view dsh-codex-style` reports the repository `fegnze/dsh-codex-style`, the Zlib licence and version 0.1.4 as latest). It is unrelated to this project and is not a distribution channel for it; v1.0.0 of this project has not been published to npm. Install only through the GitHub address or the local-directory route above.
 
 ### What is verified, and what is expected
 
-Verified in this repository: `package.json` declares the bundle patch, the engine range, the web client entry and the export map the host reads; the DSH command line documents that `dsh plugin --profile <name> add <package>` forwards the remaining arguments to pnpm in the profile directory.
+Verified in this repository:
 
-Expected but not verified end to end here: installing this repository from GitHub or from a local path into a live DSH profile. If the host rejects the package, check the DSH version and the profile name first.
+- `package.json` declares the bundle patch, the engine range, the web client entry and the export map (`dsh.engines.dsh`, `dsh.bundle.patch`, `dsh.client`, `exports`);
+- `dsh plugin --profile <name> add ...` forwards its arguments to pnpm inside the profile directory, and `--profile` is required;
+- the plugin was installed into DSH profiles (`web`, `shots`) as a local `file:` dependency and loaded, rendering the screenshots on this page under DSH `0.2.2-rc.5`;
+- `dsh plugin --profile web add "github:Sonnet360/dsh-codex-style"` installed the plugin straight from GitHub: pnpm resolved `dsh-codex-style 1.0.0`, the plugin loaded in the `web` profile, **Codex Style** appeared in the settings, and the console stayed clean.
+
+Expected but not verified end to end here:
+
+- the local-directory entry of the desktop plugin manager (its label changes between DSH versions);
+- DSH versions other than `0.2.2-rc.5`.
 
 ## Compatibility
 
 | Item | Notes |
 | --- | --- |
 | DSH version | `>= 0.2.2-rc.3`, see `dsh.engines.dsh` in `package.json` |
+| Verified version | development, screenshots and local verification used DSH `0.2.2-rc.5` (`dsh --version`) |
 | Platform | web only (`dsh.client.platform` is `web`); the web interface embedded in the desktop app counts as web |
 | React | `^18.2.0` or `^19.0.0`, provided by the host; the plugin does not bundle it |
+| @deepseek-ai/schemastery | `>= 3.18.0`, provided by the host; the plugin does not bundle it |
 | Scope | the plugin settings page and the whole web interface palette; command-line TUI, headless and other non-web forms are not covered |
 
-The minimum version is `0.2.2-rc.3` per `package.json`. No version-by-version list of verified DSH releases exists in the project files, so behaviour on a specific version should be confirmed by testing.
+The minimum version is `0.2.2-rc.3` per `package.json`. The project keeps no version-by-version regression list; `0.2.2-rc.5` is the release this repository was developed and captured on, so confirm other versions by testing.
 
 ## Configuration and usage
 
@@ -169,6 +191,8 @@ All changes are written immediately to DSH's plugin configuration (kept in the p
 
 First confirm the plugin is installed and enabled: open **Plugins** and check the entry's state, then open **Settings → Codex Style**. A fresh install usually needs DSH restarted or the page reloaded. If the settings page reports "This version of DeepSeek Harness does not expose the theme service, so the appearance cannot be switched here.", the host's theme service is unavailable; upgrade to `>= 0.2.2-rc.3` and try again.
 
+Also make sure the npm package of the same name was not installed by mistake: this project must be installed from its own repository (see "About the npm package name" above).
+
 ### 2. The interface language is not the one expected
 
 Check the **Interface language** option. Under **Follow system**, the plugin detects the host language, then the system language, then the browser languages; systems in neither Chinese nor English fall back to Simplified Chinese. Choosing **简体中文** fixes the language immediately. After changing the system language, DSH may need a restart before detection runs again.
@@ -195,7 +219,7 @@ The plugin corrects contrast automatically: body text against its background is 
 
 ### 8. How do I uninstall the plugin and fully revert
 
-Disable or uninstall the plugin on the **Plugins** page, then restart DSH. The plugin contributes a theme token override layer, which is withdrawn on disable, so the interface returns to DSH's default theme; the plugin configuration is removed together with its entry.
+Disable or uninstall the plugin on the **Plugins** page, then restart DSH. The plugin contributes a theme token override layer, which is withdrawn on disable, so the interface returns to DSH's default theme; the plugin configuration is removed together with its entry. From the command line:
 
 ```bash
 dsh plugin --profile web remove dsh-codex-style
@@ -203,7 +227,7 @@ dsh plugin --profile web remove dsh-codex-style
 
 ## License
 
-Released under the [MIT licence](../LICENSE). Copyright (c) 2026 Sonnet360.
+Released under the [MIT licence](LICENSE). Copyright (c) 2026 Sonnet360.
 
 Third-party note: the project contains no OpenAI, Anthropic or Claude trademarks, icons or interface assets, and reuses no Anthropic or Claude resources. The Codex style is an independent implementation of a public visual language — colour values, grey levels and separator treatment — used as a stylistic homage. At runtime the plugin uses the React provided by the host and bundles no third-party UI assets.
 

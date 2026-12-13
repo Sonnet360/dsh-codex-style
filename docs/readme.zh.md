@@ -2,6 +2,8 @@
 
 为 DeepSeek Harness 打造的 Codex 风格界面主题。
 
+[中文](#dsh-codex-style) · [English](#english)
+
 ## 项目简介
 
 DSH Codex Style（包名 `dsh-codex-style`）是一款 DeepSeek Harness 的 Web 界面主题插件，当前版本 v1.0.0，以 MIT 许可证开源。
@@ -65,7 +67,23 @@ DSH Codex Style（包名 `dsh-codex-style`）是一款 DeepSeek Harness 的 Web 
 
 ## 截图
 
-<!-- screenshots -->
+下列截图取自本插件在 DeepSeek Harness 中的实际界面，浅色与深色各三张。
+
+### Codex Light（浅色 / light）
+
+![Codex Light 主界面：白色画布与细线分隔 / Codex Light main view with the white canvas](assets/screenshots/zh-light-main.png)
+
+![Codex Light 设置页：外观、界面语言、配色方案、关于 / Codex Light settings page](assets/screenshots/zh-light-settings.png)
+
+![Codex Light 代码编辑与代码块配色 / Codex Light editor with code block colors](assets/screenshots/zh-light-editor.png)
+
+### Codex Dark（深色 / dark）
+
+![Codex Dark 主界面：炭灰画布与下沉式侧边栏 / Codex Dark main view with the charcoal canvas](assets/screenshots/zh-dark-main.png)
+
+![Codex Dark 设置页 / Codex Dark settings page](assets/screenshots/zh-dark-settings.png)
+
+![Codex Dark 代码编辑与 diff 配色 / Codex Dark editor with diff colors](assets/screenshots/zh-dark-editor.png)
 
 ## 安装方法
 
@@ -73,52 +91,64 @@ DSH Codex Style（包名 `dsh-codex-style`）是一款 DeepSeek Harness 的 Web 
 
 - DeepSeek Harness `>= 0.2.2-rc.3`（`package.json` 中的 `dsh.engines.dsh` 声明）；
 - 可用的 `dsh` 命令行，或桌面端自带的插件管理界面；
-- 使用命令行安装时需要 `pnpm` 可用。
+- 使用命令行安装时需要 `pnpm` 可用；
+- 使用本地目录安装时需要 Node.js 与 Git（用于克隆）。
 
 ### 从 GitHub 安装
 
-```bash
-dsh plugin --profile web add github:Sonnet360/dsh-codex-style
-```
+```bash\ndsh plugin --profile web add "github:Sonnet360/dsh-codex-style"\n```\n\n这条命令已在 DSH 0.2.2-rc.5 上实测通过：pnpm 从 GitHub 取到 `dsh-codex-style 1.0.0`，插件正常加载，\n设置里出现「Codex 风格」，控制台没有报错。仓库里已经包含构建好的 `lib/`，不需要自己编译。`--profile`\n是必填项，请把 `web` 换成你实际使用的配置名；命令会把参数交给该配置目录里的 pnpm，因此需要 `pnpm` 可用。
 
-`dsh plugin` 会把后续参数转交给 profile 目录下的 pnpm，因此这里使用的是 pnpm 支持的 Git 地址形式。如果 `github:` 简写不被接受，可以换成完整地址：
+这里的安装命令由维护者在发布前填入并实测。在它被填入之前，请使用下面的本地目录方式。
 
-```bash
-dsh plugin --profile web add https://github.com/Sonnet360/dsh-codex-style.git
-```
-
-`--profile web` 中的 `web` 是目标 profile 名称，桌面端通常就是 `web`，请按实际使用的 profile 替换。安装完成后按提示重启或刷新界面，并在 **插件** 页确认插件已启用，然后打开 **设置 → Codex 风格**。
-
-> 上述命令按 DSH 的 `dsh plugin --profile <name> <pnpm 参数...>` 用法书写（见 `dsh --help`），属于预期用法；v1.0.0 发布时尚未逐条实机回归，请以实际执行为准。
-
-仓库只提交源码、不提交构建产物。如果从 GitHub 安装后插件没有生效，请改用下面的本地克隆方式，先在本地完成构建再安装。
-
-### 从本地克隆安装
+### 从本地目录安装（已验证）
 
 ```bash
 git clone https://github.com/Sonnet360/dsh-codex-style.git
-cd dsh-codex-style
-npm install
-npm run build
-dsh plugin --profile web add D:\dsh-codex-style
+dsh plugin --profile web add "D:\dsh-codex-style"
 ```
 
-最后一行请把 `D:\dsh-codex-style` 换成克隆目录的绝对路径。仓库只提交 TypeScript 源码，`lib/host/index.js` 与 `lib/client.js` 由 `npm run build` 生成；如果跳过构建步骤，宿主将找不到插件入口。
+把最后一行里的 `D:\dsh-codex-style` 换成克隆目录的绝对路径。`--profile` 在 DSH 0.2.2-rc.5 中是必填项（`dsh plugin --help` 显示 `--profile <name>` 为必填，CLI 源码里也标了 required），不带会直接报错；`web` 是目标 profile 名称，桌面端通常就是 `web`，请按实际使用的 profile 替换。命令会把参数原样转交给该 profile 目录下的 pnpm，所以需要 `pnpm` 可用。
 
-也可以不走命令行：在桌面端的插件管理界面选择该本地目录安装（界面入口名称随 DSH 版本不同，请以实际界面为准）。
+> 仓库里带有构建好的 `lib/host/index.js` 与 `lib/client.js`，克隆后直接安装即可。只有你自己修改了 `src/` 时才需要在克隆目录执行 `npm install` 与 `npm run build` 重新生成入口文件。
 
-> 本地安装路径同样按 pnpm 的本地目录写法给出，与从 GitHub 安装一样属于预期用法，请以实际执行为准。
+也可以不走命令行：在桌面端的插件管理界面选择该本地目录安装（入口名称随 DSH 版本不同，请以实际界面为准）。
+
+### 启用插件并打开设置
+
+1. 在 **插件** 页确认 **Codex Style**（`dsh-codex-style`）已启用；
+2. 刷新页面，或重启 DSH；
+3. 打开 **设置 → Codex Style**，在其中选择外观、界面语言与配色方案。
+
+### 关于 npm 包名（重要）
+
+npm 上已经存在一个同名的 `dsh-codex-style` 包，但它由另一位发布者维护（`npm view dsh-codex-style` 显示：仓库 `fegnze/dsh-codex-style`、许可证 Zlib、最新版本 0.1.4），与本项目无关，也不是本插件的发布渠道。本项目 v1.0.0 尚未发布到 npm，请只使用上面的 GitHub 地址或本地目录方式安装。
+
+### 已核验与预期
+
+已核验：
+
+- `package.json` 声明了 bundle patch、引擎范围、Web 客户端入口与导出映射（`dsh.engines.dsh`、`dsh.bundle.patch`、`dsh.client`、`exports`）；
+- `dsh plugin --profile <name> add ...` 会把参数转交给 profile 目录下的 pnpm，且 `--profile` 为必填项；
+- 本插件以本地 `file:` 依赖安装进 DSH profile（`web` / `shots`），并在 DSH `0.2.2-rc.5` 上加载、渲染出本页截图；
+- `dsh plugin --profile web add "github:Sonnet360/dsh-codex-style"` 从 GitHub 安装成功：pnpm 解析到 `dsh-codex-style 1.0.0`，插件在 `web` profile 中加载，设置里出现「Codex 风格」，控制台无报错。
+
+预期但未逐项实机核验：
+
+- 桌面端插件管理界面中的本地目录安装入口（入口名称随 DSH 版本变化）；
+- 除 `0.2.2-rc.5` 之外的其他 DSH 版本。
 
 ## 兼容性
 
 | 项目 | 说明 |
 | --- | --- |
 | DSH 版本 | `>= 0.2.2-rc.3`，见 `package.json` 的 `dsh.engines.dsh` |
+| 已验证版本 | 本仓库的开发、截图与本地验证使用 DSH `0.2.2-rc.5`（`dsh --version`） |
 | 运行平台 | 仅 Web 界面（`dsh.client.platform` 为 `web`），桌面应用内嵌的 Web 界面同样适用 |
 | React | `^18.2.0` 或 `^19.0.0`（由宿主提供，插件不打包） |
+| @deepseek-ai/schemastery | `>= 3.18.0`（由宿主提供，插件不打包） |
 | 界面范围 | 插件设置页与整套 Web 界面配色；命令行 TUI、headless 等无 Web 界面的形态不适用 |
 
-最低版本按 `package.json` 声明为 `0.2.2-rc.3`。项目文件中没有记录经过逐版本验证的 DSH 版本清单，因此具体版本上的表现请以实际测试为准。
+最低版本按 `package.json` 声明为 `0.2.2-rc.3`。项目中没有逐版本回归的版本清单；上表的 `0.2.2-rc.5` 是本仓库实际开发与截图所用版本，其他版本上的表现请以实际测试为准。
 
 ## 配置与使用
 
@@ -163,6 +193,8 @@ dsh plugin --profile web add D:\dsh-codex-style
 
 先确认插件已安装并启用：打开 **插件** 页，检查对应条目是否处于启用状态；再从 **设置 → Codex 风格** 打开设置页。刚安装完通常需要重启 DSH 或刷新页面。如果设置页出现“当前版本的 DeepSeek Harness 未提供主题服务，无法在此切换外观。”的提示，说明宿主的主题服务不可用，请升级到 `>= 0.2.2-rc.3` 后再试。
 
+另外确认没有误装 npm 上的同名包：本项目的安装地址必须是本仓库（见上文“关于 npm 包名”）。
+
 ### 2. 界面语言不是简体中文
 
 检查设置页“界面语言”的选项。处于“跟随系统”时，插件会按宿主语言、系统语言、浏览器语言的顺序检测，非中文、非英文的系统会回退为简体中文。手动选择“简体中文”可以立即固定语言；系统的语言设置变更后，可能需要重启 DSH 才会重新检测。
@@ -189,11 +221,15 @@ dsh plugin --profile web add D:\dsh-codex-style
 
 ### 8. 卸载插件后如何彻底还原
 
-在 **插件** 页停用或卸载插件，然后重启 DSH。插件注入的是主题 token 覆盖层，停用后会自行撤销，界面回到 DSH 默认主题；插件配置随插件条目一起移除。
+在 **插件** 页停用或卸载插件，然后重启 DSH。插件注入的是主题 token 覆盖层，停用后会自行撤销，界面回到 DSH 默认主题；插件配置随插件条目一起移除。命令行卸载：
+
+```bash
+dsh plugin --profile web remove dsh-codex-style
+```
 
 ## 许可证
 
-本项目以 [MIT 许可证](../LICENSE) 发布，Copyright (c) 2026 Sonnet360。
+本项目以 [MIT 许可证](LICENSE) 发布，Copyright (c) 2026 Sonnet360。
 
 第三方说明：项目不包含 OpenAI、Anthropic 或 Claude 的商标、图标与界面素材，也没有复用任何 Anthropic/Claude 相关资源。Codex 风格来自对公开视觉语言的独立实现（配色数值、灰阶层次与分隔方式），仅作风格致敬；插件运行时使用宿主提供的 React，不打包第三方 UI 资源。
 

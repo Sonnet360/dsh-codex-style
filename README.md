@@ -92,11 +92,11 @@ DSH Codex Style（包名 `dsh-codex-style`）是一款 DeepSeek Harness 的 Web 
 - DeepSeek Harness `>= 0.2.2-rc.3`（`package.json` 中的 `dsh.engines.dsh` 声明）；
 - 可用的 `dsh` 命令行，或桌面端自带的插件管理界面；
 - 使用命令行安装时需要 `pnpm` 可用；
-- 使用本地目录安装时需要 Node.js 与 Git（用于克隆与构建）。
+- 使用本地目录安装时需要 Node.js 与 Git（用于克隆）。
 
 ### 从 GitHub 安装
 
-<!-- LEAD: verified install command -->
+```bash\ndsh plugin --profile web add "github:Sonnet360/dsh-codex-style"\n```\n\n这条命令已在 DSH 0.2.2-rc.5 上实测通过：pnpm 从 GitHub 取到 `dsh-codex-style 1.0.0`，插件正常加载，\n设置里出现「Codex 风格」，控制台没有报错。仓库里已经包含构建好的 `lib/`，不需要自己编译。`--profile`\n是必填项，请把 `web` 换成你实际使用的配置名；命令会把参数交给该配置目录里的 pnpm，因此需要 `pnpm` 可用。
 
 这里的安装命令由维护者在发布前填入并实测。在它被填入之前，请使用下面的本地目录方式。
 
@@ -109,7 +109,7 @@ dsh plugin --profile web add "D:\dsh-codex-style"
 
 把最后一行里的 `D:\dsh-codex-style` 换成克隆目录的绝对路径。`--profile` 在 DSH 0.2.2-rc.5 中是必填项（`dsh plugin --help` 显示 `--profile <name>` 为必填，CLI 源码里也标了 required），不带会直接报错；`web` 是目标 profile 名称，桌面端通常就是 `web`，请按实际使用的 profile 替换。命令会把参数原样转交给该 profile 目录下的 pnpm，所以需要 `pnpm` 可用。
 
-> 如果克隆目录里缺少 `lib/host/index.js` 与 `lib/client.js`（构建产物），先在仓库中执行 `npm install` 和 `npm run build`，再重新执行添加命令；缺少入口文件时宿主会加载失败。
+> 仓库里带有构建好的 `lib/host/index.js` 与 `lib/client.js`，克隆后直接安装即可。只有你自己修改了 `src/` 时才需要在克隆目录执行 `npm install` 与 `npm run build` 重新生成入口文件。
 
 也可以不走命令行：在桌面端的插件管理界面选择该本地目录安装（入口名称随 DSH 版本不同，请以实际界面为准）。
 
@@ -129,13 +129,13 @@ npm 上已经存在一个同名的 `dsh-codex-style` 包，但它由另一位发
 
 - `package.json` 声明了 bundle patch、引擎范围、Web 客户端入口与导出映射（`dsh.engines.dsh`、`dsh.bundle.patch`、`dsh.client`、`exports`）；
 - `dsh plugin --profile <name> add ...` 会把参数转交给 profile 目录下的 pnpm，且 `--profile` 为必填项；
-- 本插件以本地 `file:` 依赖安装进 DSH profile（`web` / `shots` / `codextest`），并在 DSH `0.2.2-rc.5` 上加载、渲染出本页截图。
+- 本插件以本地 `file:` 依赖安装进 DSH profile（`web` / `shots`），并在 DSH `0.2.2-rc.5` 上加载、渲染出本页截图；
+- `dsh plugin --profile web add "github:Sonnet360/dsh-codex-style"` 从 GitHub 安装成功：pnpm 解析到 `dsh-codex-style 1.0.0`，插件在 `web` profile 中加载，设置里出现「Codex 风格」，控制台无报错。
 
 预期但未逐项实机核验：
 
-- GitHub 地址安装命令（发布前由维护者实测后填入，见上方 `LEAD` 标记处）；
-- 发布仓库是否附带 `lib/` 构建产物；
-- 桌面端插件管理界面中的本地目录安装入口（入口名称随 DSH 版本变化）。
+- 桌面端插件管理界面中的本地目录安装入口（入口名称随 DSH 版本变化）；
+- 除 `0.2.2-rc.5` 之外的其他 DSH 版本。
 
 ## 兼容性
 
@@ -343,7 +343,7 @@ These screenshots were captured from the plugin running in DeepSeek Harness: thr
 
 ### From GitHub
 
-<!-- LEAD: verified install command -->
+```bash\ndsh plugin --profile web add "github:Sonnet360/dsh-codex-style"\n```\n\nVerified on DSH 0.2.2-rc.5: pnpm fetches `dsh-codex-style 1.0.0` from GitHub, the plugin loads, **Codex Style**\nappears in the settings, and the console stays clean. The repository already ships the built `lib/`, so there is\nnothing to compile. `--profile` is required — replace `web` with the profile you use; the command forwards its\narguments to pnpm inside that profile directory, so `pnpm` must be on the PATH.
 
 The install command is filled in and verified by the maintainer before release. Until it is in place, use the local-directory route below.
 
@@ -356,7 +356,7 @@ dsh plugin --profile web add "D:\dsh-codex-style"
 
 Replace `D:\dsh-codex-style` with the absolute path of the clone. `--profile` is required in DSH 0.2.2-rc.5: `dsh plugin --help` marks `--profile <name>` as required, and the CLI source declares it with `requiredOption`, so omitting it fails immediately. `web` is the target profile name; on the desktop app it is usually `web`, so replace it with the profile you actually use. The command forwards its arguments verbatim to pnpm inside that profile directory, so `pnpm` must be available.
 
-> If the clone lacks `lib/host/index.js` and `lib/client.js` (build output), run `npm install` and `npm run build` in the checkout first, then run the add command again. Without the entry points the host fails to load the plugin.
+> The repository ships the built `lib/host/index.js` and `lib/client.js`, so a fresh clone installs as-is. Only rebuild (`npm install`, `npm run build` in the checkout) if you change `src/` yourself.
 
 It is also possible to skip the command line and install the local directory from the desktop plugin manager; the entry is named differently across DSH versions, so follow the interface you have.
 
@@ -376,13 +376,13 @@ Verified in this repository:
 
 - `package.json` declares the bundle patch, the engine range, the web client entry and the export map (`dsh.engines.dsh`, `dsh.bundle.patch`, `dsh.client`, `exports`);
 - `dsh plugin --profile <name> add ...` forwards its arguments to pnpm inside the profile directory, and `--profile` is required;
-- the plugin was installed into DSH profiles (`web`, `shots`, `codextest`) as a local `file:` dependency and loaded, rendering the screenshots on this page under DSH `0.2.2-rc.5`.
+- the plugin was installed into DSH profiles (`web`, `shots`) as a local `file:` dependency and loaded, rendering the screenshots on this page under DSH `0.2.2-rc.5`;
+- `dsh plugin --profile web add "github:Sonnet360/dsh-codex-style"` installed the plugin straight from GitHub: pnpm resolved `dsh-codex-style 1.0.0`, the plugin loaded in the `web` profile, **Codex Style** appeared in the settings, and the console stayed clean.
 
 Expected but not verified end to end here:
 
-- the GitHub-address install command (the maintainer verifies it before release and fills it in at the `LEAD` marker above);
-- whether the published repository ships the `lib/` build output;
-- the local-directory entry of the desktop plugin manager (its label changes between DSH versions).
+- the local-directory entry of the desktop plugin manager (its label changes between DSH versions);
+- DSH versions other than `0.2.2-rc.5`.
 
 ## Compatibility
 

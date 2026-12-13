@@ -24,11 +24,11 @@
 
 - DeepSeek Harness `>= 0.2.2-rc.3`（`package.json` 中 `dsh.engines.dsh` 的声明）；
 - 可用的 `dsh` 命令行（或桌面端自带的插件管理界面）；
-- 本地克隆安装路线还需要 Node.js 与 npm，用于构建 `lib/`。
+- 仓库已附带构建好的 `lib/`，两条安装路线都不需要自己编译；只有修改 `src/` 时才需要 Node.js 与 npm。
 
 ### 方式一：从 GitHub 仓库安装
 
-<!-- LEAD: verified install command -->
+```bash\ndsh plugin --profile web add "github:Sonnet360/dsh-codex-style"\n```\n\n这条命令已在 DSH 0.2.2-rc.5 上实测通过：pnpm 从 GitHub 取到 `dsh-codex-style 1.0.0`，插件正常加载，\n设置里出现「Codex 风格」，控制台没有报错。仓库里已经包含构建好的 `lib/`，不需要自己编译。`--profile`\n是必填项，请把 `web` 换成你实际使用的配置名；命令会把参数交给该配置目录里的 pnpm，因此需要 `pnpm` 可用。
 
 ### 方式二：本地克隆安装（已在开发机上端到端验证）
 
@@ -40,7 +40,7 @@ npm run build
 dsh plugin add <克隆目录的绝对路径>
 ```
 
-仓库发布的是源码而不是构建产物，所以要先把 `lib/` 构建出来再安装。若要安装到指定的 DSH 配置，
+仓库里已经带有构建好的 `lib/`，克隆后直接安装即可（修改 `src/` 后才需要重新构建）。若要安装到指定的 DSH 配置，
 在 `dsh plugin` 后加 `--profile <配置名>`。也可以打开桌面端的插件管理页面，选择本地目录安装。
 
 ### 启用与重启
@@ -113,7 +113,7 @@ dsh plugin add <克隆目录的绝对路径>
 
 ### Option 1: install from the GitHub repository
 
-<!-- LEAD: verified install command -->
+```bash\ndsh plugin --profile web add "github:Sonnet360/dsh-codex-style"\n```\n\nVerified on DSH 0.2.2-rc.5: pnpm fetches `dsh-codex-style 1.0.0` from GitHub, the plugin loads, **Codex Style**\nappears in the settings, and the console stays clean. The repository already ships the built `lib/`, so there is\nnothing to compile. `--profile` is required — replace `web` with the profile you use; the command forwards its\narguments to pnpm inside that profile directory, so `pnpm` must be on the PATH.
 
 ### Option 2: install from a local checkout (verified end to end on the development machine)
 
