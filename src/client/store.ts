@@ -73,7 +73,7 @@ export interface ThemeLike {
 
 /** The part of the host locale service used by the store. */
 export interface LocaleLike {
-  getSnapshot: () => { active: string }
+  getSnapshot: () => { active: string | null }
   subscribe: (listener: () => void) => () => void
 }
 
@@ -209,7 +209,7 @@ export function createCodexStore(deps: StoreDeps): CodexStore {
   function hostLanguage(): string | undefined {
     if (deps.locale === null) return undefined
     try {
-      return deps.locale.getSnapshot().active
+      return deps.locale.getSnapshot().active ?? undefined
     } catch {
       return undefined
     }

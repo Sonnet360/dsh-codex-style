@@ -142,8 +142,10 @@ function appearanceTokens(seeds: PaletteSeeds, mode: 'light' | 'dark', edges: Ed
   const primaryDimmed = isLight ? step(primaryFill, '#ffffff', 0.62) : step(primaryFill, '#000000', 0.5)
   const inverseLabel = isLight ? '#ffffff' : '#0d0d0d'
 
-  const separator = edges === 'surface' ? 'rgba(0, 0, 0, 0)' : borderL2
-  const hairline = edges === 'surface' ? 'rgba(0, 0, 0, 0)' : borderL1
+  // Surface edges drop the hairline but keep a trace of separation: fully
+  // transparent borders made panels read as if they had no outline at all.
+  const separator = edges === 'surface' ? toRgba(textPrimary, isLight ? 0.05 : 0.08) : borderL2
+  const hairline = edges === 'surface' ? toRgba(textPrimary, isLight ? 0.03 : 0.05) : borderL1
 
   const successTint = isLight ? step('#ffffff', SUCCESS[mode], 0.12) : step(bg, SUCCESS[mode], 0.18)
   const warningTint = isLight ? step('#ffffff', WARNING[mode], 0.12) : step(bg, WARNING[mode], 0.18)
@@ -178,7 +180,7 @@ function appearanceTokens(seeds: PaletteSeeds, mode: 'light' | 'dark', edges: Ed
     '--dsw-alias-border-l1': hairline,
     '--dsw-alias-border-l2-darkmode-thin': borderL2Thin,
     '--dsw-alias-border-l2': separator,
-    '--dsw-alias-border-l3': edges === 'surface' ? 'rgba(0, 0, 0, 0)' : borderL3,
+    '--dsw-alias-border-l3': edges === 'surface' ? toRgba(textPrimary, isLight ? 0.06 : 0.1) : borderL3,
     '--dsw-alias-border-l4': edges === 'surface' ? borderL2 : borderL4,
     '--dsw-alias-border-selected': accentText,
     '--dsw-alias-brand-primary-invert': isLight ? canvas : '#0d0d0d',

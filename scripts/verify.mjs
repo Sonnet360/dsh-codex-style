@@ -26,7 +26,10 @@ function step(name, command, args) {
 }
 
 step('build', 'node', ['scripts/build.mjs'])
-step('typecheck', process.platform === 'win32' ? 'npx.cmd' : 'npx', ['tsc', '--noEmit'])
+// Run the local TypeScript compiler through node directly: spawning npx.cmd
+// from a shell-less child on Windows is unreliable (it can exit with a null
+// status without ever running tsc).
+step('typecheck', process.execPath, [join(root, 'node_modules/typescript/bin/tsc'), '--noEmit'])
 step('tests', 'node', ['--test', 'tests'])
 
 // The generated mirrors must contain exactly the keys its dictionary declares,

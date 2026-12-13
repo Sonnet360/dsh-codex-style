@@ -136,11 +136,16 @@ test("schemeEdges defaults to highlight and accepts surface", () => {
   assert.equal(schemeEdges(baseScheme({ edges: "surface" })), "surface");
 });
 
-test("surface edges remove the visible separators", () => {
+test("surface edges replace hairlines with a faint trace of separation", () => {
   const highlight = tokenOverrides();
   const surface = tokenOverrides(baseScheme({ edges: "surface" }));
-  assert.notDeepEqual(highlight["--dsw-alias-border-l2"], surface["--dsw-alias-border-l2"]);
-  assert.deepEqual(surface["--dsw-alias-border-l2"], { light: "rgba(0, 0, 0, 0)", dark: "rgba(0, 0, 0, 0)" });
+  const faint = surface["--dsw-alias-border-l2"] ?? { light: "", dark: "" };
+  const strong = highlight["--dsw-alias-border-l2"] ?? { light: "", dark: "" };
+  // Panels must still read as panels: a fully transparent border made the
+  // settings page look like it had no dividers at all.
+  assert.notEqual(faint.light, strong.light);
+  assert.notEqual(faint.light, "rgba(0, 0, 0, 0)");
+  assert.match(faint.light, /^rgba\(/);
 });
 
 test("previewToken reads one appearance and falls back to transparent", () => {

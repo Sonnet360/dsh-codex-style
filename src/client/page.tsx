@@ -11,6 +11,7 @@
  */
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactElement, RefObject } from 'react'
+import { createPortal } from 'react-dom'
 import { SCHEME_LIMIT, type Edges, type PaletteScheme } from '../core/scheme.ts'
 import { BUILTIN_SCHEME_ID } from '../core/settings.ts'
 import type { TranslationKey } from '../i18n/dictionaries.ts'
@@ -178,6 +179,7 @@ function ColorField({
         </span>
         <input
           className="dcs-color-hex"
+          aria-label={t('a11y.colorInput', { field: label, appearance: t(mode === 'light' ? 'scheme.color.light' : 'scheme.color.dark') })}
           value={text}
           spellCheck={false}
           disabled={disabled}
@@ -219,27 +221,36 @@ function ConfirmDialog({
   onCancel: () => void
   onConfirm: () => void
 }): ReactElement {
-  const confirmRef = useRef<HTMLButtonElement | null>(null)
+  const cancelRef = useRef<HTMLButtonElement | null>(null)
   useEffect(() => {
-    confirmRef.current?.focus()
+    // Destructive dialogs never take the initial focus; Cancel does, so a
+    // stray Enter or Space cannot delete a scheme.
+    cancelRef.current?.focus()
     const onKey = (event: KeyboardEvent): void => {
-      if (event.key === 'Escape') onCancel()
+      if (event.key !== 'Escape') return
+      // The host closes its settings panel on Escape; keep this dialog modal.
+      event.preventDefault()
+      event.stopPropagation()
+      onCancel()
     }
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
+    document.addEventListener('keydown', onKey, true)
+    return () => document.removeEventListener('keydown', onKey, true)
   }, [onCancel])
 
-  return (
+  // Portalled to <body>: the settings panel clips overflow, so an inline
+  // backdrop would dim only the plugin column instead of the whole app.
+  return createPortal(
     <div className="dcs-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onCancel() }}>
       <div className="dcs-dialog" role="dialog" aria-modal="true" aria-label={title}>
         <h3 className="dcs-dialog-title">{title}</h3>
         <p className="dcs-dialog-body">{body}</p>
         <div className="dcs-dialog-actions">
-          <button type="button" className="dcs-button" onClick={onCancel}>{t('common.cancel')}</button>
-          <button ref={confirmRef} type="button" className="dcs-button is-danger" onClick={onConfirm}>{confirmLabel}</button>
+          <button ref={cancelRef} type="button" className="dcs-button" onClick={onCancel}>{t('common.cancel')}</button>
+          <button type="button" className="dcs-button is-danger" onClick={onConfirm}>{confirmLabel}</button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
 
@@ -621,6 +632,7 @@ function SchemeEditor({
         <span className="dcs-field-label">{t('scheme.nameLabel')}</span>
         <input
           ref={nameRef}
+          aria-label={t('scheme.nameLabel')}
           className="dcs-input"
           value={name}
           maxLength={24}

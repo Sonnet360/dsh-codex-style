@@ -136,7 +136,7 @@ function makeTheme(preference = "system", colorScheme: "light" | "dark" = "light
 }
 
 interface LocaleState {
-  active: string;
+  active: string | null;
 }
 
 interface LocaleHarness extends LocaleLike {
@@ -145,7 +145,7 @@ interface LocaleHarness extends LocaleLike {
   set: (next: string) => void;
 }
 
-function makeLocale(active = "zh-CN"): LocaleHarness {
+function makeLocale(active: string | null = "zh-CN"): LocaleHarness {
   const state: LocaleState = { active };
   let listener: (() => void) | null = null;
   return {
@@ -223,7 +223,8 @@ test("store constants and appearance guards are stable", () => {
 test("detectLanguage follows the preference, host and navigator precedence", () => {
   assert.equal(detectLanguage("en", "zh-CN", ["zh-CN"]), "en");
   assert.equal(detectLanguage("system", "en-US", ["zh-CN"]), "en");
-  assert.equal(detectLanguage("system", "fr-FR", ["en-US"]), "en");
+  assert.equal(detectLanguage("system", "fr-FR", ["en-US"]), "zh-CN");
+  assert.equal(detectLanguage("system", undefined, ["en-US"]), "en");
   assert.equal(detectLanguage("system", undefined, undefined), "zh-CN");
   assert.equal(detectLanguage("system", "zh-Hans", undefined), "zh-CN");
 });
@@ -310,14 +311,19 @@ test("setLanguage persists the preference and restores detection for system", as
   assert.equal(store.getSnapshot().language, "zh-CN");
 });
 
-test("system language falls back to navigator languages when the host is unsupported", async () => {
+test("an unsupported host locale falls back to Simplified Chinese, not the browser language", async () => {
   const { store } = makeStore({ locale: makeLocale("fr-FR"), navigatorLanguages: ["en-US"] });
-  assert.equal(store.getSnapshot().language, "en");
-  store.setLanguage("zh-CN");
-  await flush();
   assert.equal(store.getSnapshot().language, "zh-CN");
+  store.setLanguage("en");
+  await flush();
+  assert.equal(store.getSnapshot().language, "en");
   store.setLanguage("system");
   await flush();
+  assert.equal(store.getSnapshot().language, "zh-CN");
+});
+
+test("navigator languages decide the language when the host reports none", async () => {
+  const { store } = makeStore({ locale: makeLocale(null), navigatorLanguages: ["en-US"] });
   assert.equal(store.getSnapshot().language, "en");
 });
 

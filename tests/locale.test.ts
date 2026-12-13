@@ -77,17 +77,25 @@ test("system detection prefers the host locale over the browser languages", () =
   assert.equal(resolveLanguage("system", { host: "en-GB" }), "en");
 });
 
-test("the bridge and system sources are consulted after the host locale", () => {
-  assert.equal(resolveLanguage("system", { host: "fr-FR", bridge: "en-GB" }), "en");
+test("the bridge and system sources are consulted only when the host reports nothing", () => {
+  assert.equal(resolveLanguage("system", { bridge: "en-GB" }), "en");
   assert.equal(resolveLanguage("system", { bridge: "zh-CN" }), "zh-CN");
-  assert.equal(resolveLanguage("system", { host: "fr-FR", bridge: "de", system: "en-US" }), "en");
+  assert.equal(resolveLanguage("system", { system: "en-US" }), "en");
+  // A host locale that reports an untranslated language wins the priority
+  // order, so it falls back to zh-CN rather than deferring to bridge or system.
+  assert.equal(resolveLanguage("system", { host: "fr-FR", bridge: "en-GB" }), "zh-CN");
+  assert.equal(resolveLanguage("system", { host: "fr-FR", bridge: "de", system: "en-US" }), "zh-CN");
 });
 
-test("the browser language list is the last supported source", () => {
-  assert.equal(resolveLanguage("system", { navigator: ["fr-FR", "en-US"] }), "en");
+test("the browser language list is the last resort and its first tag decides", () => {
+  assert.equal(resolveLanguage("system", { navigator: ["en-US", "zh-CN"] }), "en");
+  assert.equal(resolveLanguage("system", { navigator: ["zh-CN", "en-US"] }), "zh-CN");
+  assert.equal(resolveLanguage("system", { navigator: ["fr-FR", "en-US"] }), "zh-CN");
   assert.equal(resolveLanguage("system", { navigator: ["fr-FR", "zh-CN"] }), "zh-CN");
   assert.equal(resolveLanguage("system", { navigator: [] }), "zh-CN");
   assert.equal(resolveLanguage("system", { navigator: "en-US" as unknown as string[] }), "zh-CN");
+  // The browser list never overrides an authoritative host locale.
+  assert.equal(resolveLanguage("system", { host: "ru", navigator: ["en-US"] }), "zh-CN");
 });
 
 test("empty sources are ignored while parsing continues", () => {

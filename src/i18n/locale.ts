@@ -64,31 +64,36 @@ export function normalizeLanguagePreference(value: unknown): LanguagePreference 
 /**
  * The interface language for one snapshot of the environment.
  *
- * A manual choice wins. Otherwise the host locale, the native bridge locale,
- * the operating-system locale and the browser languages are consulted in that
- * order; the first supported match decides. When nothing matches, Simplified
- * Chinese is used.
+ * A manual choice wins. Otherwise the sources are consulted in priority order
+ * — host locale, native bridge locale, operating-system locale, then the
+ * browser languages — and the first source that actually reports a locale
+ * decides the language. A locale we do not translate falls back to Simplified
+ * Chinese instead of silently borrowing a lower-priority source: the browser
+ * language is only meant to be a last resort when the host exposes nothing at
+ * all, never a second opinion about an unsupported host locale.
  */
 export function resolveLanguage(preference: LanguagePreference, sources: LocaleSources = {}): Language {
   if (preference !== 'system') return preference
 
-  const candidates: string[] = []
-  const push = (value: string | null | undefined): void => {
-    const tag = normalizeLocaleTag(value)
-    if (tag !== null) candidates.push(tag)
-  }
-  push(sources.host)
-  push(sources.bridge)
-  push(sources.system)
-  if (Array.isArray(sources.navigator)) {
-    for (const tag of sources.navigator) push(tag)
+  /** The first locale tag reported by an authoritative source, if any. */
+  const firstReported = (): string | null => {
+    const ordered: Array<string | null | undefined> = [sources.host, sources.bridge, sources.system]
+    for (const value of ordered) {
+      const tag = normalizeLocaleTag(value)
+      if (tag !== null) return tag
+    }
+    if (Array.isArray(sources.navigator)) {
+      for (const value of sources.navigator) {
+        const tag = normalizeLocaleTag(value)
+        if (tag !== null) return tag
+      }
+    }
+    return null
   }
 
-  for (const candidate of candidates) {
-    const language = matchLanguage(candidate)
-    if (language !== null) return language
-  }
-  return FALLBACK_LANGUAGE
+  const reported = firstReported()
+  if (reported === null) return FALLBACK_LANGUAGE
+  return matchLanguage(reported) ?? FALLBACK_LANGUAGE
 }
 
 /** Human label for a language in its own script. */
