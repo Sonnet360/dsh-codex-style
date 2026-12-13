@@ -1,0 +1,7 @@
+url: https://github.com/Sonnet360/dsh-codex-style
+name: Sonnet360/dsh-codex-style
+category: theme
+description:
+  en: Codex-inspired light and dark themes for the DSH web interface, with automatic zh-CN/English localization.
+  zh: 为 DSH 网页界面提供 Codex 风格的浅色与深色主题，并根据系统语言自动切换中文与英文界面。
+icon: https://raw.githubusercontent.com/Sonnet360/dsh-codex-style/main/assets/icon-180.png
