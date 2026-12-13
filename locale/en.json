@@ -1,0 +1,136 @@
+{
+  "nav": {
+    "title": "Codex Style"
+  },
+  "page": {
+    "title": "Codex Style",
+    "subtitle": "A Codex-inspired look for DeepSeek Harness, with two complete appearances and your own color schemes."
+  },
+  "section": {
+    "appearance": {
+      "title": "Appearance",
+      "hint": "Both appearances restyle the whole interface, not just the background."
+    },
+    "language": {
+      "title": "Interface language",
+      "hint": "By default the language follows your system. Only Chinese and English have translations; the interface falls back to Simplified Chinese for any other language."
+    },
+    "palette": {
+      "title": "Color schemes",
+      "hint": "Start from the Codex palette and adjust the five key colors; every other shade is derived automatically."
+    },
+    "about": {
+      "title": "About"
+    }
+  },
+  "theme": {
+    "light": {
+      "name": "Codex Light",
+      "hint": "White canvas, hairline borders, dark labels."
+    },
+    "dark": {
+      "name": "Codex Dark",
+      "hint": "Charcoal canvas, recessed sidebar, softened labels."
+    },
+    "system": {
+      "name": "Follow system",
+      "hint": "Follows the system appearance automatically."
+    },
+    "active": "In use",
+    "switched": "Appearance changed to {name}.",
+    "unavailable": "This version of DeepSeek Harness does not expose the theme service, so the appearance cannot be switched here."
+  },
+  "language": {
+    "system": "Follow system",
+    "systemHint": "Detect the language automatically",
+    "zh-CN": "简体中文",
+    "en": "English",
+    "fallbackHint": "Languages other than Chinese and English fall back to Simplified Chinese.",
+    "changed": "Interface language changed."
+  },
+  "scheme": {
+    "builtin": "Codex default",
+    "builtinHint": "Built-in light and dark palettes",
+    "custom": "Custom",
+    "inUse": "In use",
+    "new": "New scheme",
+    "defaultName": "New scheme",
+    "copySuffix": "Copy",
+    "use": "Use",
+    "duplicate": "Duplicate",
+    "rename": "Rename",
+    "delete": "Delete",
+    "delete.title": "Delete this scheme?",
+    "delete.body": "“{name}” will be removed permanently. If it is in use, the Codex default palette returns.",
+    "edit": "Edit",
+    "done": "Done",
+    "reset": "Reset colors",
+    "reset.done": "Colors reset to the Codex palette.",
+    "empty": "No custom schemes yet. Create one to adjust the palette.",
+    "limit": "You can keep up to {limit} custom schemes.",
+    "nameLabel": "Scheme name",
+    "namePlaceholder": "e.g. Ocean Blue",
+    "color": {
+      "background": "Background",
+      "text": "Text",
+      "accent": "Accent",
+      "code": "Code block",
+      "link": "Link",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "edges": {
+      "label": "Dividers",
+      "highlight": "Hairline",
+      "surface": "Surface",
+      "hint": "Hairline separates regions with thin rules; Surface uses background fills instead."
+    },
+    "preview": {
+      "light": "Light preview",
+      "dark": "Dark preview"
+    },
+    "created": "Created “{name}”.",
+    "duplicated": "Duplicated as “{name}”.",
+    "renamed": "Renamed to “{name}”.",
+    "deleted": "Deleted “{name}”.",
+    "error": {
+      "name": "Enter a scheme name.",
+      "color": "Enter a valid #rrggbb color.",
+      "limit": "The scheme limit is reached. Delete a scheme first."
+    }
+  },
+  "about": {
+    "description": "DSH Codex Style is an interface theme for DeepSeek Harness inspired by the visual language of the OpenAI Codex desktop app.",
+    "disclaimer": "This is a community theme. It is not affiliated with OpenAI and is not an official OpenAI product.",
+    "version": "Version",
+    "license": "License",
+    "repository": "Repository",
+    "issues": "Report an issue",
+    "market": "DSH Market"
+  },
+  "warning": {
+    "language": "The stored language was invalid and has been reset to “Follow system”.",
+    "schemes": "Some custom schemes were invalid and have been skipped.",
+    "activeScheme": "The selected scheme no longer exists, so the Codex default palette is in use.",
+    "loadFailed": "Saved settings could not be read, so defaults are in use for now."
+  },
+  "error": {
+    "saveFailed": "Could not save the change. Please try again."
+  },
+  "common": {
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "save": "Save",
+    "close": "Close"
+  },
+  "a11y": {
+    "themeCard": "Use the {name} appearance",
+    "colorInput": "{field} color ({appearance})",
+    "schemeUse": "Use the {name} scheme",
+    "schemeRow": "Color scheme {name}"
+  },
+  "meta": {
+    "title": "DSH Codex Style",
+    "description": "A Codex-inspired interface theme for DeepSeek Harness with Codex Light and Codex Dark."
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "nav": {
+    "title": "Codex 风格"
+  },
+  "page": {
+    "title": "Codex 风格",
+    "subtitle": "为 DeepSeek Harness 打造的 Codex 风格界面，提供两套完整外观与可自定义的配色方案。"
+  },
+  "section": {
+    "appearance": {
+      "title": "外观",
+      "hint": "两套外观都会重绘整个界面，而不只是背景颜色。"
+    },
+    "language": {
+      "title": "界面语言",
+      "hint": "默认跟随系统语言。目前仅提供中文和英文翻译，其他语言会回退为简体中文。"
+    },
+    "palette": {
+      "title": "配色方案",
+      "hint": "以 Codex 配色为基础，只需调整五个关键颜色，其余色阶会自动推导。"
+    },
+    "about": {
+      "title": "关于"
+    }
+  },
+  "theme": {
+    "light": {
+      "name": "Codex Light",
+      "hint": "白色画布、细线分隔、深色文字。"
+    },
+    "dark": {
+      "name": "Codex Dark",
+      "hint": "炭灰画布、下沉式侧边栏、柔和文字。"
+    },
+    "system": {
+      "name": "跟随系统",
+      "hint": "随系统外观自动切换。"
+    },
+    "active": "使用中",
+    "switched": "已切换为“{name}”。",
+    "unavailable": "当前版本的 DeepSeek Harness 未提供主题服务，无法在此切换外观。"
+  },
+  "language": {
+    "system": "跟随系统",
+    "systemHint": "自动检测界面语言",
+    "zh-CN": "简体中文",
+    "en": "English",
+    "fallbackHint": "除中文和英文外的其他语言将回退为简体中文。",
+    "changed": "界面语言已切换。"
+  },
+  "scheme": {
+    "builtin": "Codex 默认",
+    "builtinHint": "内置的浅色与深色配色",
+    "custom": "自定义",
+    "inUse": "使用中",
+    "new": "新建方案",
+    "defaultName": "新方案",
+    "copySuffix": "副本",
+    "use": "使用",
+    "duplicate": "复制",
+    "rename": "重命名",
+    "delete": "删除",
+    "delete.title": "删除此方案？",
+    "delete.body": "“{name}”将被永久删除。如果正在使用，界面将恢复为 Codex 默认配色。",
+    "edit": "编辑",
+    "done": "完成",
+    "reset": "恢复默认颜色",
+    "reset.done": "颜色已恢复为 Codex 默认配色。",
+    "empty": "还没有自定义方案。新建一个方案即可调整配色。",
+    "limit": "最多可保存 {limit} 个自定义方案。",
+    "nameLabel": "方案名称",
+    "namePlaceholder": "例如：海洋蓝",
+    "color": {
+      "background": "背景",
+      "text": "文字",
+      "accent": "强调色",
+      "code": "代码块",
+      "link": "链接",
+      "light": "浅色",
+      "dark": "深色"
+    },
+    "edges": {
+      "label": "分隔方式",
+      "highlight": "细线",
+      "surface": "色块",
+      "hint": "“细线”用极细的分隔线划分区域；“色块”则改用背景色阶区分。"
+    },
+    "preview": {
+      "light": "浅色预览",
+      "dark": "深色预览"
+    },
+    "created": "已创建“{name}”。",
+    "duplicated": "已复制为“{name}”。",
+    "renamed": "已重命名为“{name}”。",
+    "deleted": "已删除“{name}”。",
+    "error": {
+      "name": "请填写方案名称。",
+      "color": "请输入有效的 #rrggbb 颜色。",
+      "limit": "已达到方案数量上限，请先删除一个方案。"
+    }
+  },
+  "about": {
+    "description": "DSH Codex Style 是一款为 DeepSeek Harness 打造的界面主题，灵感来自 OpenAI Codex 桌面应用的视觉风格。",
+    "disclaimer": "本项目为社区主题，与 OpenAI 无隶属关系，也并非 OpenAI 官方产品。",
+    "version": "版本",
+    "license": "许可证",
+    "repository": "代码仓库",
+    "issues": "问题反馈",
+    "market": "DSH Market"
+  },
+  "warning": {
+    "language": "已保存的语言设置无效，已重置为“跟随系统”。",
+    "schemes": "部分自定义方案数据无效，已自动跳过。",
+    "activeScheme": "之前选择的方案已不存在，已改用 Codex 默认配色。",
+    "loadFailed": "无法读取已保存的设置，暂时使用默认值。"
+  },
+  "error": {
+    "saveFailed": "保存失败，请重试。"
+  },
+  "common": {
+    "cancel": "取消",
+    "delete": "删除",
+    "save": "保存",
+    "close": "关闭"
+  },
+  "a11y": {
+    "themeCard": "使用“{name}”外观",
+    "colorInput": "{field}颜色（{appearance}）",
+    "schemeUse": "使用方案“{name}”",
+    "schemeRow": "配色方案“{name}”"
+  },
+  "meta": {
+    "title": "DSH Codex Style",
+    "description": "为 DeepSeek Harness 打造的 Codex 风格界面主题，包含 Codex Light 与 Codex Dark。"
+  }
+}
