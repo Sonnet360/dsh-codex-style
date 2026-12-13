@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"
+     role="img" aria-labelledby="t">
+  <title id="t">DSH Codex Style</title>
+  <!--
+    DSH Codex Style plugin icon. Original artwork, MIT licensed.
+    Flat geometry only: charcoal app tile, two white prompt chevrons, one blue accent dot.
+    Body background is transparent; the tile itself is the only opaque mass.
+  -->
+  <rect x="32" y="32" width="448" height="448" rx="112" ry="112" fill="#1a1c1f"/>
+  <g fill="#ffffff">
+    <polygon points="88,156 188,256 88,356 88,293.775 125.775,256 88,218.225"/>
+    <polygon points="220,156 320,256 220,356 220,293.775 257.775,256 220,218.225"/>
+  </g>
+  <circle cx="388" cy="256" r="36" fill="#339cff"/>
+</svg>
